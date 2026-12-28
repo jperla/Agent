@@ -39,7 +39,7 @@ Agent! ファミリーの新メンバーを紹介します。**まったく�
 
 **一つのアプリ。どんな AI でも。Mac を完全に掌握。**
 
-Agent! は 100% ネイティブの Swift 6.2 / SwiftUI アプリで、**27 の LLM プロバイダー** — Claude、Codex、OpenAI、Gemini、Grok、Mistral、Mistral Vibe、DeepSeek、Hugging Face、Z.ai、BigModel、Alibaba DashScope、Qwen、Qwen Code、Meta Muse、Muse Code、MiniMax、OpenRouter、Requesty、TheRouter、A2Agent、OrcaRouter、Fluxion AI、Ollama（クラウドおよびローカル）、vLLM、LM Studio — に加えてオンデバイスの **Apple Intelligence** を、実際に*物事を成し遂げる*自律タスクループへとつなぎます：コードベースを読み、バグを修正し、Xcode プロジェクトをビルドし、diff をコミットし、アクセシビリティ API であらゆる Mac アプリを操作し、あなたまたは root としてシェルコマンドを実行し、iMessage で結果を送り、話しかけた*「Agent!」*に応答します。
+Agent! は 100% ネイティブの Swift 6.2 / SwiftUI アプリで、**28 の LLM プロバイダー** — Claude、Codex、OpenAI、Gemini、Grok、Mistral、Mistral Vibe、DeepSeek、Hugging Face、Z.ai、BigModel、Alibaba DashScope、Qwen、Qwen Code、Meta Muse、Muse Code、MiniMax、OpenRouter、Requesty、TheRouter、TrustedRouter、A2Agent、OrcaRouter、Fluxion AI、Ollama（クラウドおよびローカル）、vLLM、LM Studio — に加えてオンデバイスの **Apple Intelligence** を、実際に*物事を成し遂げる*自律タスクループへとつなぎます：コードベースを読み、バグを修正し、Xcode プロジェクトをビルドし、diff をコミットし、アクセシビリティ API であらゆる Mac アプリを操作し、あなたまたは root としてシェルコマンドを実行し、iMessage で結果を送り、話しかけた*「Agent!」*に応答します。
 
 NPM も Electron もサブスクリプションもテレメトリもありません。自分の API キーを使うか、完全にローカルで実行するか、Apple Intelligence で無料で実行してください。依存するすべての Swift パッケージは同じ作者が書きました。下の[背景](#背景)をご覧ください。
 
@@ -154,7 +154,7 @@ open "build/DerivedData/Build/Products/Debug/Agent!.app"
 - **🗂 タブ、履歴、メモリ、計画、スキル** — 各タブは独自のプロジェクトフォルダとログを持ちます。永続的なユーザーメモリ。すべてのプロンプトに表示されるマルチプラン チェックリスト。
 - **🔄 フォールバックチェーン** — 429/タイムアウト/ネットワーク障害時に次に設定されたプロバイダーへ自動切り替え。
 
-## 🤖 27 の LLM プロバイダー
+## 🤖 28 の LLM プロバイダー
 
 | プロバイダー | コスト | 最適な用途 |
 |---|---|---|
@@ -181,6 +181,7 @@ open "build/DerivedData/Build/Products/Debug/Agent!.app"
 | **Qwen Code** | サブスクリプション | Alibaba Coding Plan（`sk-sp-` キー）：qwen3-coder-plus、qwen3.7-plus、GLM-5、Kimi K2.5、MiniMax-M2.5 |
 | **Requesty** | 有料 | 一つの OpenAI 互換キーで 300 以上のモデル。モデルごとの価格と機能メタデータ |
 | **TheRouter** | 有料 | OpenAI 互換ゲートウェイ（`api.therouter.ai`）、vendor/model ID |
+| **TrustedRouter** | 有料 | OpenAI 互換ゲートウェイ（`api.trustedrouter.com`）、vendor/model ID |
 | **Z.ai** / **BigModel** | 安価 | GLM-5.3 — 推奨の出発点 |
 
 > 💡 セルフホストのプロバイダーは API 料金の意味でのみ無料です — 実用的な 30B+ モデルには M2/M3/M4 Ultra の Mac Studio（64〜128GB）が必要です。そのハードウェアがなければ、上の安価なクラウド経路のほうが圧倒的に安くなります。

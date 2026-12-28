@@ -18,7 +18,7 @@ struct SettingsView: View {
     /// Claude, Codex, Ollama, LM Studio and vLLM keep bespoke sections (OAuth, endpoints, protocols).
     private static let standardProviders: Set<APIProvider> = [
         .openAI, .deepSeek, .huggingFace, .zAI, .bigModel, .miniMax, .openRouter,
-        .requesty, .a2Agent, .orcaRouter, .fluxion, .theRouter, .meta, .dashscope, .qwen, .qwenCoder, .gemini, .grok, .mistral, .vibe,
+        .requesty, .a2Agent, .orcaRouter, .fluxion, .theRouter, .trustedRouter, .meta, .dashscope, .qwen, .qwenCoder, .gemini, .grok, .mistral, .vibe,
     ]
 
     private func keyPlaceholder(_ provider: APIProvider) -> String {
@@ -29,6 +29,7 @@ struct SettingsView: View {
         case .meta: "LLM_..."
         case .huggingFace: "hf_..."
         case .openRouter: "sk-or-..."
+        case .trustedRouter: "sk-tr-..."
         case .dashscope: "sk-... (Model Studio) or sk-ws-... (QwenCloud pay-as-you-go)"
         case .qwen: "sk-sp-... (Token Plan key)"
         case .qwenCoder: "sk-sp-... (Coding Plan key)"

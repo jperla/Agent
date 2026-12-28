@@ -39,7 +39,7 @@ Agent! 패밀리의 최신 멤버를 ᄆ�
 
 **하나의 앱. 어떤 AI든. Mac에 대한 완전한 통제.**
 
-Agent!는 100% 네이티브 Swift 6.2 / SwiftUI 앱으로, **27개 LLM 제공자** — Claude, Codex, OpenAI, Gemini, Grok, Mistral, Mistral Vibe, DeepSeek, Hugging Face, Z.ai, BigModel, Alibaba DashScope, Qwen, Qwen Code, Meta Muse, Muse Code, MiniMax, OpenRouter, Requesty, TheRouter, A2Agent, OrcaRouter, Fluxion AI, Ollama(클라우드 및 로컬), vLLM, LM Studio — 에 온디바이스 **Apple Intelligence**까지 더해, 실제로 *일을 해내는* 자율 작업 루프로 연결합니다: 코드베이스를 읽고, 버그를 고치고, Xcode 프로젝트를 빌드하고, diff를 커밋하고, 손쉬운 사용 API로 모든 Mac 앱을 조작하고, 사용자 또는 root 권한으로 셸 명령을 실행하고, iMessage로 결과를 보내고, 음성 *"Agent!"* 호출에 응답합니다.
+Agent!는 100% 네이티브 Swift 6.2 / SwiftUI 앱으로, **28개 LLM 제공자** — Claude, Codex, OpenAI, Gemini, Grok, Mistral, Mistral Vibe, DeepSeek, Hugging Face, Z.ai, BigModel, Alibaba DashScope, Qwen, Qwen Code, Meta Muse, Muse Code, MiniMax, OpenRouter, Requesty, TheRouter, TrustedRouter, A2Agent, OrcaRouter, Fluxion AI, Ollama(클라우드 및 로컬), vLLM, LM Studio — 에 온디바이스 **Apple Intelligence**까지 더해, 실제로 *일을 해내는* 자율 작업 루프로 연결합니다: 코드베이스를 읽고, 버그를 고치고, Xcode 프로젝트를 빌드하고, diff를 커밋하고, 손쉬운 사용 API로 모든 Mac 앱을 조작하고, 사용자 또는 root 권한으로 셸 명령을 실행하고, iMessage로 결과를 보내고, 음성 *"Agent!"* 호출에 응답합니다.
 
 NPM도, Electron도, 구독도, 텔레메트리도 없습니다. 직접 API 키를 가져오거나, 완전히 로컬로 실행하거나, Apple Intelligence로 무료로 실행하세요. 의존하는 모든 Swift 패키지는 같은 저자가 작성했습니다. 아래 [비하인드 스토리](#비하인드-스토리)를 참고하세요.
 
@@ -154,7 +154,7 @@ open "build/DerivedData/Build/Products/Debug/Agent!.app"
 - **🗂 탭, 기록, 메모리, 계획, 스킬** — 각 탭은 자체 프로젝트 폴더와 로그를 가짐; 영구 사용자 메모리; 모든 프롬프트에 표시되는 다중 계획 체크리스트.
 - **🔄 폴백 체인** — 429/타임아웃/네트워크 실패 시 다음 구성된 제공자로 자동 전환.
 
-## 🤖 27개 LLM 제공자
+## 🤖 28개 LLM 제공자
 
 | 제공자 | 비용 | 최적 용도 |
 |---|---|---|
@@ -181,6 +181,7 @@ open "build/DerivedData/Build/Products/Debug/Agent!.app"
 | **Qwen Code** | 구독 | Alibaba Coding Plan(`sk-sp-` 키): qwen3-coder-plus, qwen3.7-plus, GLM-5, Kimi K2.5, MiniMax-M2.5 |
 | **Requesty** | 유료 | 하나의 OpenAI 호환 키로 300개 이상 모델; 모델별 가격 및 기능 메타데이터 |
 | **TheRouter** | 유료 | OpenAI 호환 게이트웨이(`api.therouter.ai`), vendor/model ID |
+| **TrustedRouter** | 유료 | OpenAI 호환 게이트웨이(`api.trustedrouter.com`), vendor/model ID |
 | **Z.ai** / **BigModel** | 저렴 | GLM-5.3 — 추천 시작점 |
 
 > 💡 자체 호스팅 제공자는 API 요금 측면에서만 무료입니다 — 쓸 만한 30B+ 모델에는 M2/M3/M4 Ultra Mac Studio(64–128GB)가 필요합니다. 그런 하드웨어가 없다면 위의 저렴한 클라우드 경로가 훨씬 더 저렴합니다.

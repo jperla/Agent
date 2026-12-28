@@ -251,6 +251,11 @@ extension AgentViewModel {
         guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
             throw AgentError.apiError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: "OpenRouter /models error")
         }
+        return try toolModels(fromOpenRouterCatalog: data)
+    }
+
+    /// Decode an OpenRouter-shaped /models body (OpenRouter and TrustedRouter).
+    nonisolated static func toolModels(fromOpenRouterCatalog data: Data) throws -> (models: [OpenAIModelInfo], vision: [String: Bool]) {
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let entries = json["data"] as? [[String: Any]] else { return ([], [:]) }
 
@@ -271,6 +276,39 @@ extension AgentViewModel {
             return OpenAIModelInfo(id: id, name: displayName)
         }
         return (filtered.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }, vision)
+    }
+
+    func fetchTrustedRouterModels() {
+        fetchingModels.insert(.trustedRouter)
+        Task {
+            defer { fetchingModels.remove(.trustedRouter) }
+            do {
+                let catalog = try await Self.fetchTrustedRouterCatalog()
+                modelLists[.trustedRouter] = catalog.models
+                modelVisionSupport[.trustedRouter] = catalog.vision
+                let ids = catalog.models.map(\.id)
+                if self.models[.trustedRouter].isEmpty || (!ids.isEmpty && !ids.contains(self.models[.trustedRouter])) {
+                    self.models[.trustedRouter] = ids.first ?? ""
+                }
+            } catch {
+                appendLog("Failed to fetch TrustedRouter models: \(error.localizedDescription)")
+                modelLists[.trustedRouter] = []
+            }
+        }
+    }
+
+    /// Fetch TrustedRouter's public /models catalog (text models only). No API key is sent.
+    private nonisolated static func fetchTrustedRouterCatalog() async throws -> (models: [OpenAIModelInfo], vision: [String: Bool]) {
+        guard let url = URL(string: "https://api.trustedrouter.com/v1/models?output_modalities=text&view=compact") else { throw AgentError.invalidURL }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = llmAPITimeout
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw AgentError.apiError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, message: "TrustedRouter /models error")
+        }
+        return try toolModels(fromOpenRouterCatalog: data)
     }
 
     func fetchRequestyModels() {
@@ -1081,6 +1119,7 @@ extension AgentViewModel {
             // Coding Plan endpoint may not expose /models — fall back to the documented plan list.
             fetchProviderModels(.qwenCoder, defaults: Self.defaultQwenCoderModels)
         case .openRouter: fetchOpenRouterModels()
+        case .trustedRouter: fetchTrustedRouterModels()
         case .requesty: fetchRequestyModels()
         case .a2Agent: fetchA2AgentModels()
         case .orcaRouter: fetchOrcaRouterModels()

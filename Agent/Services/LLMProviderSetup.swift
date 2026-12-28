@@ -139,6 +139,18 @@ enum LLMProviderSetup {
                 capabilities: [.streaming, .tools, .vision, .systemPrompt],
                 contextSize: 200_000)
 
+        // TrustedRouter — OpenAI-compatible gateway; model ids are vendor/model.
+        // The model list is public, so it loads without a key.
+        case .trustedRouter:
+            return make(provider, kind: .cloudAPI, apiProtocol: .openAI,
+                endpoint: LLMEndpoint(
+                    chatURL: "https://api.trustedrouter.com/v1/chat/completions",
+                    modelsURL: "https://api.trustedrouter.com/v1/models"
+                ),
+                model: "z-ai/glm-5.3",
+                capabilities: [.streaming, .tools, .vision, .systemPrompt],
+                contextSize: 200_000)
+
         // Meta Model API — Muse Spark (the model behind Muse Code), OpenAI-compatible.
         case .meta:
             return make(provider, kind: .cloudAPI, apiProtocol: .openAI,

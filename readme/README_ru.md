@@ -39,7 +39,7 @@
 
 **Одно приложение. Любой ИИ. Полный контроль над вашим Mac.**
 
-Agent! — это 100 % нативное приложение на Swift 6.2 / SwiftUI, которое объединяет **27 LLM-провайдера** — Claude, Codex, OpenAI, Gemini, Grok, Mistral, Mistral Vibe, DeepSeek, Hugging Face, Z.ai, BigModel, Alibaba DashScope, Qwen, Qwen Code, Meta Muse, Muse Code, MiniMax, OpenRouter, Requesty, TheRouter, A2Agent, OrcaRouter, Fluxion AI, Ollama (облако и локально), vLLM и LM Studio — плюс встроенный **Apple Intelligence** — в автономный цикл задач, который действительно *делает дела*: читает вашу кодовую базу, исправляет баг, собирает Xcode-проект, коммитит diff, управляет любым Mac-приложением через API универсального доступа, выполняет shell-команды от вашего имени или от root, отправляет результаты по iMessage и отзывается на произнесённое *«Agent!»*.
+Agent! — это 100 % нативное приложение на Swift 6.2 / SwiftUI, которое объединяет **28 LLM-провайдеров** — Claude, Codex, OpenAI, Gemini, Grok, Mistral, Mistral Vibe, DeepSeek, Hugging Face, Z.ai, BigModel, Alibaba DashScope, Qwen, Qwen Code, Meta Muse, Muse Code, MiniMax, OpenRouter, Requesty, TheRouter, TrustedRouter, A2Agent, OrcaRouter, Fluxion AI, Ollama (облако и локально), vLLM и LM Studio — плюс встроенный **Apple Intelligence** — в автономный цикл задач, который действительно *делает дела*: читает вашу кодовую базу, исправляет баг, собирает Xcode-проект, коммитит diff, управляет любым Mac-приложением через API универсального доступа, выполняет shell-команды от вашего имени или от root, отправляет результаты по iMessage и отзывается на произнесённое *«Agent!»*.
 
 Никакого NPM, Electron, подписок и телеметрии. Используйте свой API-ключ, работайте полностью локально или бесплатно на Apple Intelligence. Каждый Swift-пакет, от которого зависит приложение, написан тем же автором. См. раздел [Предыстория](#предыстория) ниже.
 
@@ -154,7 +154,7 @@ open "build/DerivedData/Build/Products/Debug/Agent!.app"
 - **🗂 Вкладки, история, память, планы, навыки** — у каждой вкладки своя папка проекта и журнал; постоянная память пользователя; чек-листы нескольких планов показываются в каждом промпте.
 - **🔄 Цепочка резервирования** — автопереключение на следующего настроенного провайдера при 429/таймауте/сетевом сбое.
 
-## 🤖 27 LLM-провайдеров
+## 🤖 28 LLM-провайдеров
 
 | Провайдер | Стоимость | Лучше всего для |
 |---|---|---|
@@ -181,6 +181,7 @@ open "build/DerivedData/Build/Products/Debug/Agent!.app"
 | **Qwen Code** | Подписка | Alibaba Coding Plan (ключ `sk-sp-`): qwen3-coder-plus, qwen3.7-plus, GLM-5, Kimi K2.5, MiniMax-M2.5 |
 | **Requesty** | Платно | 300+ моделей через один OpenAI-совместимый ключ; цены и метаданные возможностей по каждой модели |
 | **TheRouter** | Платно | OpenAI-совместимый шлюз (`api.therouter.ai`), идентификаторы vendor/model |
+| **TrustedRouter** | Платно | OpenAI-совместимый шлюз (`api.trustedrouter.com`), идентификаторы vendor/model |
 | **Z.ai** / **BigModel** | Дёшево | GLM-5.3 — рекомендуемая отправная точка |
 
 > 💡 Самостоятельно размещённые провайдеры бесплатны только в смысле платы за API — для пригодной модели 30B+ нужен Mac Studio с M2/M3/M4 Ultra (64–128 ГБ). Без такого железа дешёвые облачные варианты выше значительно выгоднее.

@@ -10,6 +10,7 @@
 		02706156F0F8E91DF8FB4E70 /* TE-Selenium.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D8FE3C1065B23B9424ED23C /* TE-Selenium.swift */; };
 		031BAABE48A31A26277EA3C6 /* Accessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7452B670C7ABBF7A1884569F /* Accessibility.swift */; };
 		07869E9EC2F8C304F2BB45E5 /* TheRouterProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0927C13DA4204264570A050E /* TheRouterProviderTests.swift */; };
+		FF20000000000000000010 /* TrustedRouterProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF20000000000000000009 /* TrustedRouterProviderTests.swift */; };
 		088F38C5D0E90D019E33A0D9 /* Selenium.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DBCE8EADB1BBD7A0E94AD0B /* Selenium.swift */; };
 		094F03A9F6093F2CD32452B2 /* FMServeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3E4963F88D06A0DD7CE08F /* FMServeService.swift */; };
 		0A1EEB47CE2C2A8E1FEC9539 /* ProviderKeyed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B9147F16D98DBB40EA90C79 /* ProviderKeyed.swift */; };
@@ -326,6 +327,7 @@
 		07033EE1AF34D90014629F02 /* ReadableStatusColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadableStatusColor.swift; sourceTree = "<group>"; };
 		08B56C841E197D78556C4620 /* Views/Avatar/AvatarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Avatar/AvatarController.swift; sourceTree = "<group>"; };
 		0927C13DA4204264570A050E /* TheRouterProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheRouterProviderTests.swift; sourceTree = "<group>"; };
+		FF20000000000000000009 /* TrustedRouterProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrustedRouterProviderTests.swift; sourceTree = "<group>"; };
 		0AEB37986AC0DAFF0627F9C3 /* FileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileManager.swift; sourceTree = "<group>"; };
 		0DBCE8EADB1BBD7A0E94AD0B /* Selenium.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Selenium.swift; sourceTree = "<group>"; };
 		176D0F01E4553C80C7E38FB2 /* ToolResultCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolResultCache.swift; sourceTree = "<group>"; };
@@ -1001,6 +1003,7 @@
 				D06FF7974D444A53866B44F9 /* ContextOverflowDetectionTests.swift */,
 				6F1EA9AEA14A0CC1B69CD575 /* AvatarControllerTests.swift */,
 				0927C13DA4204264570A050E /* TheRouterProviderTests.swift */,
+				FF20000000000000000009 /* TrustedRouterProviderTests.swift */,
 							1BE602E5EB893662EE62ACD9 /* TaskBannerTabIsolationTests.swift */,
 							7A1B02E5EB893662EE62D002 /* TabFolderIsolationTests.swift */,
 );
@@ -1624,6 +1627,7 @@
 			files = (
 				FF20000000000000000002 /* SafariWebAutomationTests.swift in Sources */,
 				07869E9EC2F8C304F2BB45E5 /* TheRouterProviderTests.swift in Sources */,
+				FF20000000000000000010 /* TrustedRouterProviderTests.swift in Sources */,
 				3A2D86472E205A0DA0CB5D69 /* AgenticCoreTests.swift in Sources */,
 				FA10000000000000000103 /* PrefixStabilityTests.swift in Sources */,
 				FA10000000000000000203 /* LLMCompactionTests.swift in Sources */,
